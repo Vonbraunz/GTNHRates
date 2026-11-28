@@ -252,6 +252,10 @@ public class NEIBookmarksContents {
         @Shadow
         public List<BookmarksGridSlot> gridMask;
 
+        @Shadow
+        @Final
+        protected BookmarkGrid grid;
+
         @Redirect(
             method = "nextSlotIndex",
             at = @At(value = "INVOKE", target = "Lcodechicken/nei/bookmark/BookmarkGrid;isInvalidSlot(I)Z"))
@@ -277,7 +281,8 @@ public class NEIBookmarksContents {
                     0,
                     BookmarkItem.of(-1, new ItemStack(Items.book)),
                     null,
-                    new BookmarkGroup(BookmarkPanel.BookmarkViewMode.DEFAULT)));
+                    new BookmarkGroup(BookmarkPanel.BookmarkViewMode.DEFAULT),
+                    grid));
         }
     }
 
@@ -483,7 +488,7 @@ public class NEIBookmarksContents {
                 for (Map.Entry<ItemStack, String> entry : loadSearchBookmarks(bookmarkFile).entrySet()) {
                     BookmarkItem bookmarkItem = BookmarkItem
                         .of(neiBookmarksContents$BOOKMARK_GROUP_ID_SEARCH, entry.getKey());
-                    bookmarkItem.amount = 0;
+                    bookmarkItem = bookmarkItem.copyWithAmount(0);
                     getContentsGrid().addItem(bookmarkItem, true);
                     getBookmarkToSearchStringMap().put(bookmarkItem, entry.getValue());
                 }
