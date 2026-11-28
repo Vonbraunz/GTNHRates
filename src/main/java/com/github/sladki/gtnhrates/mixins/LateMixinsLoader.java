@@ -36,7 +36,6 @@ public class LateMixinsLoader implements ILateMixinLoader {
             Arrays.asList(
                 "Radium226",
                 "NaturaCrops",
-                "IC2Crops",
                 "GTOres",
                 "GTOres$Bartworks",
                 "GTOilDrill",
@@ -49,8 +48,6 @@ public class LateMixinsLoader implements ILateMixinLoader {
                 "RailcraftSteamOven",
                 "GTMetaTools",
                 "ForestryBees",
-                "IC2TreeTap",
-                "IC2TreeLeaves",
                 "GTHammerProspecting",
                 "GTItemHolderCover"));
         mixinsToLoad.addAll(NEIBookmarksContents.mixins());
@@ -58,6 +55,15 @@ public class LateMixinsLoader implements ILateMixinLoader {
         mixinsToLoad.addAll(Quests.mixins());
         if (loadedMods.contains("HungerOverhaul")) {
             mixinsToLoad.add("HungerOverhaulCrops");
+        }
+        if (loadedMods.contains("cropsnh")) {
+            mixinsToLoad.add("CropsNHCrops");
+        } else if (loadedMods.contains("IC2")) {
+            mixinsToLoad.add("IC2Crops");
+        }
+        if (loadedMods.contains("IC2")) {
+            mixinsToLoad.add("IC2TreeTap");
+            mixinsToLoad.add("IC2TreeLeaves");
         }
         return mixinsToLoad;
     }

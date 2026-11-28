@@ -53,6 +53,8 @@ dependencies {
     api("com.github.GTNewHorizons:Railcraft:9.17.37:dev")
     api("com.github.GTNewHorizons:ForestryMC:4.11.42:dev")
     api("com.github.GTNewHorizons:TinkersConstruct:1.14.124-GTNH:dev")
+    compileOnly("com.github.GTNewHorizons:CropsNH:2.0.142:dev") { transitive = false } // CropsNHCrops, gated by loadedMods.contains("cropsnh")
+    devOnlyNonPublishable("com.github.GTNewHorizons:CropsNH:2.0.142:dev") { transitive = false } // so the dev server mirrors 2.9.2, where IC2 is gone
 
     // deobf'd because the bundle is an SRG production jar and it dies on Potion.field_76425_a
     // in a dev environment. runtime behaviour in the real pack is unchanged.
